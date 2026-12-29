@@ -11,14 +11,14 @@ on startup (or the file specified via `--conf`).
 Password authentication requires libsodium. If the build was compiled without
 it, any configured password is ignored and a warning is printed at startup.
 
-To require players to authenticate before joining, set a password:
+The password makes a player an [admin](#admin-controls). Players do not need it
+to join:
 
 ```
 password = mysecretpassword
 ```
 
-Leave the value empty (or omit the key) to allow anyone to connect without a
-password.
+If the value is empty, nobody can be an admin.
 
 The `DC_PASSWORD` environment variable takes precedence over `server.conf`:
 
@@ -26,14 +26,15 @@ The `DC_PASSWORD` environment variable takes precedence over `server.conf`:
 DC_PASSWORD=mysecretpassword ./dealers-choice-server
 ```
 
-Clients can also also use either method for setting their password.
+A player can set the password in the same two ways.
 
 ### Admin controls
 
 Any client that authenticates with the server password is granted admin status
-for that session. An admin can kick or ban other players during a lobby or
-game via the Kick / Ban buttons in the player list.
+for that session. An admin can use these buttons in the lobby and
+during a game:
 
+- **Add bot** — a computer player joins the table. See [Bots](BOT.md).
 - **Kick** — the target player is immediately disconnected and their coins are
   reset to the starting amount.
 - **Ban** — same as kick, but the player's IP address is added to an in-memory
@@ -41,6 +42,16 @@ game via the Kick / Ban buttons in the player list.
   Bans are not persisted to disk and are cleared when the server restarts.
 
 An admin cannot kick or ban themselves.
+
+### Bots
+
+The number of [bots](BOT.md) at the table when the server starts:
+
+```
+bots = 2
+```
+
+The `--bots` option overrides this value.
 
 ### Bet amounts
 
@@ -77,11 +88,15 @@ connect.attempts = 6 # Number of connection attempts before giving up
 
 ## Server browser
 
-The connect screen lists internet servers by asking the registries named in
-`common.conf` (see the [registry guide](REGISTRY.md)). That file is not
-installed, so out of the box there are no registries and the list stays empty —
-creating it is how you opt in. To stop the client contacting a registry for one
-run, start it with:
+The connect screen can list internet servers. It gets the list from a registry
+(see the [registry guide](REGISTRY.md)). By default none is set, and the list
+stays empty. Set one in the game's Settings, or in your `player.conf`:
+
+```
+registry = registry.example.org
+```
+
+To stop the client contacting the registry for one run, start it with:
 
 ```
 dealers-choice --disable-registry-browser
@@ -101,9 +116,8 @@ dealers-choice --discovery-port 22800
 dealers-choice-server --discovery-port 22800
 ```
 
-The same setting can live in `common.conf` as `lan_discovery_port`, which is
-useful when several machines share a data directory. The flag wins over the
-file.
+To keep the change, set `lan_discovery_port` in `player.conf` (or the game's
+Settings) and in `server.conf`. The flag wins over the file.
 
 ## Language
 
