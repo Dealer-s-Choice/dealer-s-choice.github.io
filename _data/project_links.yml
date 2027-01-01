@@ -1,10 +1,10 @@
 - title: Source Code
-  url: https://github.com/Dealer-s-Choice/dealers_choice
+  url: https://github.com/Dealer-s-Choice/dealers-choice
   children:
     - title: Also on LibreGaming
       url: https://git.libregaming.org/andy5995/dealers-choice
 - title: Downloads
-  url: https://github.com/Dealer-s-Choice/dealers_choice/releases/latest
+  url: https://github.com/Dealer-s-Choice/dealers-choice/releases/latest
 - title: Development Snapshots
   url: https://github.com/Dealer-s-Choice/dealers-choice/releases/tag/snapshot
 - title: Screenshots
@@ -12,6 +12,6 @@
 - title: Game Play
   url: docs/GAME_PLAY.html
 - title: Discussions
-  url: https://github.com/Dealer-s-Choice/dealers_choice/discussions
+  url: https://github.com/Dealer-s-Choice/dealers-choice/discussions
 - title: Bug Reporting
-  url: https://github.com/Dealer-s-Choice/dealers_choice/issues
+  url: https://github.com/Dealer-s-Choice/dealers-choice/issues
