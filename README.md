@@ -140,43 +140,14 @@ See [docs/TRANSLATE.md](docs/TRANSLATE.md)
 
 ## Installing
 
-### Linux
+| System | How to install |
+|---|---|
+| Linux | AppImage, `.deb` or Flatpak from the [Releases page](https://github.com/Dealer-s-Choice/dealers_choice/releases/latest) |
+| Windows | `setup.exe` from the [Releases page](https://github.com/Dealer-s-Choice/dealers_choice/releases/latest) |
+| macOS | [Homebrew](https://github.com/Dealer-s-Choice/dealers_choice/blob/trunk/INSTALL.md#macos) |
 
-Download the AppImage from the [Releases
-page](https://github.com/Dealer-s-Choice/dealers_choice/releases/latest), or install
-it with [AppMan](https://github.com/ivan-hc/AM). The Releases page also has `.deb`
-packages for Debian and Ubuntu.
-
-The AppImage also contains the server. To run it:
-
-```sh
-./dealers_choice-*.AppImage dealers-choice-server
-```
-
-For 64-bit PCs there is also an archive
-(`dealers-choice-*-linux-x86_64-filc.tar.xz`) with the client and the server,
-built with [Fil-C](https://fil-c.org), a memory-safe C compiler. Dealer's Choice
-offers this build as an experiment. Unpack it and run `./dealers-choice`. The
-client draws without the graphics card, so it uses more of the processor than
-the AppImage.
-
-### Windows
-
-Download the installer (`setup.exe`) from the [Releases
-page](https://github.com/Dealer-s-Choice/dealers_choice/releases/latest).
-
-### macOS
-
-Install it with [Homebrew](https://brew.sh/):
-
-```sh
-brew tap dealer-s-choice/dealers_choice https://github.com/Dealer-s-Choice/dealers_choice
-brew trust dealer-s-choice/dealers_choice
-brew install dealers-choice
-```
-
-Homebrew does not load formulas from a third-party tap until you mark the tap
-as trusted. That is what the `brew trust` line does.
+See [INSTALL.md](https://github.com/Dealer-s-Choice/dealers_choice/blob/trunk/INSTALL.md)
+for the commands and other options.
 
 ## Libraries
 
