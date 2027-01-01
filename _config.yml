@@ -1,7 +1,7 @@
 title: Dealer's Choice
 description: Cross-platform networked multiplayer poker — draw, stud, and community-card variants
 url: https://dealer-s-choice.github.io
-repository: Dealer-s-Choice/dealers_choice
+repository: Dealer-s-Choice/dealers-choice
 
 markdown: kramdown
 kramdown:
